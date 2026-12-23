@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Compliance Intelligence (Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+<style>
+  :root { --text:#31333F; --muted:rgba(49,51,63,.6); --line:rgba(49,51,63,.12); --red:#FF4B4B; --bg2:#F0F2F6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif; color:var(--text); background:#fff; font-size:16px; line-height:1.6; }
+  .banner { background:#31333F; color:#fff; font-size:14px; padding:8px 20px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .banner a { color:#fff; font-weight:600; margin-left:auto; }
+  .wrap { max-width:1240px; margin:0 auto; padding:36px 48px 80px; }
+  h1 { font-size:44px; font-weight:700; margin:0 0 4px; letter-spacing:-.01em; line-height:1.2; }
+  h3 { font-size:24px; font-weight:600; margin:32px 0 12px; }
+  .caption { font-size:14px; color:var(--muted); margin:0 0 20px; }
+  .tabs { display:flex; gap:28px; border-bottom:1px solid var(--line); margin:12px 0 24px; overflow-x:auto; }
+  .tabs button { font:inherit; font-size:15px; background:none; border:none; padding:10px 0; cursor:pointer; color:var(--text); border-bottom:2px solid transparent; white-space:nowrap; }
+  .tabs button.on { color:var(--red); border-bottom-color:var(--red); }
+  .panel { display:none; } .panel.on { display:block; }
+  .metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:8px; }
+  .metric .l { font-size:14px; color:var(--text); }
+  .metric .v { font-size:36px; line-height:1.3; }
+  label.lbl { display:block; font-size:14px; margin-bottom:6px; }
+  select, input[type=text] { font:inherit; font-size:15px; background:var(--bg2); border:1px solid transparent; border-radius:8px; padding:8px 12px; color:var(--text); width:100%; max-width:100%; }
+  select:focus, input:focus { outline:none; border-color:var(--red); }
+  .field { margin-bottom:16px; }
+  .df { border:1px solid var(--line); border-radius:8px; overflow:auto; margin-bottom:16px; }
+  .df table { border-collapse:collapse; width:100%; font-size:14px; }
+  .df th { font-weight:400; color:var(--muted); background:#FAFAFB; text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); white-space:nowrap; }
+  .df td { padding:6px 10px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); vertical-align:top; }
+  .df td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .df td.none { color:var(--muted); }
+  .df tr:last-child td { border-bottom:none; }
+  .alert { border-radius:8px; padding:14px 16px; margin:4px 0 12px; font-size:15px; }
+  .success { background:rgba(33,195,84,.1); color:#177233; }
+  .warning { background:rgba(255,189,69,.2); color:#926C05; }
+  .info { background:rgba(28,131,225,.1); color:#004280; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:14px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; background:var(--bg2); color:var(--muted); margin-left:6px; }
+  code, pre { font-family:"Source Code Pro",ui-monospace,monospace; font-size:14px; }
+  code { background:var(--bg2); padding:1px 5px; border-radius:4px; color:#09AB3B; }
+  pre { background:var(--bg2); border-radius:8px; padding:12px 14px; margin:8px 0 12px; white-space:pre-wrap; }
+  .btns { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+  .btn { font:inherit; font-size:15px; background:#fff; border:1px solid rgba(49,51,63,.2); border-radius:8px; padding:5px 14px; cursor:pointer; color:var(--text); }
+  .btn:hover { border-color:var(--red); color:var(--red); }
+  .chart { border:none; margin:8px 0 16px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .reset { font-size:14px; color:var(--muted); margin-top:-6px; margin-bottom:12px; }
+  .reset button { font:inherit; font-size:14px; background:none; border:none; color:var(--red); cursor:pointer; padding:0; }
+  @media (max-width:900px){ .tabs{flex-wrap:wrap; column-gap:20px; row-gap:0;} .df td{min-width:96px;} .banner span:nth-child(2),.banner span:nth-child(4){display:none;} .banner{gap:2px 14px;} .wrap{padding:24px 18px 60px;} .metrics{grid-template-columns:repeat(2,1fr);} h1{font-size:32px;} }
+</style>
+</head>
+<body>
+<div class="banner">
+  <span>Static HTML version of the Streamlit prototype</span><span>·</span><span>Fictional company and synthetic data</span><span>·</span><span>Review decisions reset on reload</span>
+  <a href="index.html">Architecture &amp; walkthrough →</a>
+</div>
+<div class="wrap">
+  <h1>Supplier compliance intelligence</h1>
+  <p class="caption">Prototype with a fictional company and synthetic supplier data. Pipeline: PDF → LLM extraction (Pydantic) → rule engine → SQLite → SQL views → this dashboard.</p>
+
+  <div class="tabs" id="tabs">
+    <button data-t="t1">Executive overview</button>
+    <button data-t="t2">Sourcing decision matrix</button>
+    <button data-t="t3">Audit trail &amp; review queue</button>
+  </div>
+
+  <div class="panel" id="t1">
+    <div class="metrics" id="metrics"></div>
+    <h3>Finished product BOM readiness (EU market exposure)</h3>
+    <div class="df" id="bomtable"></div>
+    <h3>Early-warning alerts (lead time + 14d buffer vs. deadlines)</h3>
+    <div class="df" id="ewtable"></div>
+    <h3>Documents by status</h3>
+    <div id="bars"></div>
+    <h3>Documents</h3>
+    <div class="df" id="doctable"></div>
+  </div>
+
+  <div class="panel" id="t2">
+    <div class="field" style="max-width:520px"><label class="lbl" for="part">Part</label><select id="part"></select></div>
+    <div class="df" id="quotes"></div>
+    <div id="scatter"></div>
+    <div id="verdict"></div>
+    <p class="caption">Risk-adjusted cost = price × (1 + premium). Premiums and the 14-day transit buffer are configurable assumptions in the <code>assumptions</code> table.</p>
+  </div>
+
+  <div class="panel" id="t3">
+    <h3 style="margin-top:0">Human review queue</h3>
+    <div class="field" style="max-width:320px"><label class="lbl" for="reviewer">Reviewer name</label><input type="text" id="reviewer" value="Zane"></div>
+    <div class="reset" id="resetline"></div>
+    <div id="queue"></div>
+    <h3>Field lineage: every value back to its PDF page and quote</h3>
+    <div class="field" style="max-width:320px"><label class="lbl" for="doc">Document</label><select id="doc"></select></div>
+    <div class="df" id="lineage"></div>
+    <h3>Audit log</h3>
+    <div class="df" id="audit"></div>
+  </div>
+</div>
+
+<script>
+const D = {"as_of": "2026-12-24", "rem_date": "2027-02-18", "docs": [{"doc_id": "D01", "document_type": "battery_declaration", "supplier_name": "Anping Battery Tech Co., Ltd.", "part_number": "BAT-101", "expiry_date": "2027-08-14"}, {"doc_id": "D02", "document_type": "battery_declaration", "supplier_name": "Riverbend Power Ltd.", "part_number": "BAT-201", "expiry_date": "2027-09-01"}, {"doc_id": "D03", "document_type": "battery_declaration", "supplier_name": "Kestrel Cells Co.", "part_number": "BAT-201", "expiry_date": "2027-10-19"}, {"doc_id": "D04", "document_type": "battery_declaration", "supplier_name": "Northgate Energy Inc.", "part_number": "BAT-301", "expiry_date": "2026-09-30"}, {"doc_id": "D05", "document_type": "battery_declaration", "supplier_name": "Sunfield Battery Co.", "part_number": "BAT-301", "expiry_date": "2027-12-31"}, {"doc_id": "D06", "document_type": "packaging_declaration", "supplier_name": "Lumen Pack Co.", "part_number": "PKG-01", "expiry_date": "2027-07-09"}, {"doc_id": "D07", "document_type": "packaging_declaration", "supplier_name": "Fernhill Paper Ltd.", "part_number": "PKG-01", "expiry_date": "2027-01-02"}, {"doc_id": "D08", "document_type": "battery_declaration", "supplier_name": "Anping Battery Tech Co., Ltd.", "part_number": "BAT-201", "expiry_date": "2027-11-04"}], "facts": [{"doc_id": "D01", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-08-14", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 14 Aug 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D01", "field": "lead", "reg_id": "BATT-PB", "value_raw": "0.004", "unit": "%", "value_norm": 0.004, "page": 2, "source_quote": "Lead (Pb): 0.004 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "lead 0.004 % vs limit 0.01 %"}, {"doc_id": "D01", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "0.0008", "unit": "%", "value_norm": 0.0008, "page": 2, "source_quote": "Cadmium (Cd): 0.0008 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "cadmium 0.0008 % vs limit 0.002 %"}, {"doc_id": "D01", "field": "mercury", "reg_id": "BATT-HG", "value_raw": "0.0001", "unit": "%", "value_norm": 0.0001, "page": 2, "source_quote": "Mercury (Hg): 0.0001 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury 0.0001 % vs limit 0.0005 %"}, {"doc_id": "D01", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "professional", "unit": null, "value_norm": null, "page": 2, "source_quote": "The battery can be removed and replaced by independent professionals using commonly available tools.", "confidence": "high", "quote_found_in_pdf": 1, "result": "INFO", "message": "headset: check Art. 11 exemption criteria (wet-environment / professional-use guidance)"}, {"doc_id": "D02", "field": "battery_replaceability", "reg_id": "DOC-VALID", "value_raw": "not_replaceable", "unit": null, "value_norm": null, "page": 2, "source_quote": "The cell is permanently bonded to the housing with adhesive and is not designed to be replaced.", "confidence": "medium", "quote_found_in_pdf": 1, "result": "NEEDS_REVIEW", "message": "AI confidence medium"}, {"doc_id": "D02", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-09-01", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 01 Sep 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D02", "field": "lead", "reg_id": "BATT-PB", "value_raw": "0.003", "unit": "%", "value_norm": 0.003, "page": 2, "source_quote": "Lead (Pb): 0.003 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "lead 0.003 % vs limit 0.01 %"}, {"doc_id": "D02", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "0.001", "unit": "%", "value_norm": 0.001, "page": 2, "source_quote": "Cadmium (Cd): 0.001 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "cadmium 0.001 % vs limit 0.002 %"}, {"doc_id": "D02", "field": "mercury", "reg_id": "BATT-HG", "value_raw": "0.0002", "unit": "%", "value_norm": 0.0002, "page": 2, "source_quote": "Mercury (Hg): 0.0002 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury 0.0002 % vs limit 0.0005 %"}, {"doc_id": "D02", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "not_replaceable", "unit": null, "value_norm": null, "page": 2, "source_quote": "The cell is permanently bonded to the housing with adhesive and is not designed to be replaced.", "confidence": "medium", "quote_found_in_pdf": 1, "result": "FAIL", "message": "mouse: 'not_replaceable', end-user removal required from 2027-02-18"}, {"doc_id": "D03", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-10-19", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 19 Oct 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D03", "field": "lead", "reg_id": "BATT-PB", "value_raw": "0.015", "unit": "%", "value_norm": 0.015, "page": 2, "source_quote": "Lead (Pb): 0.015 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "FAIL", "message": "lead 0.015 % vs limit 0.01 %"}, {"doc_id": "D03", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "0.0009", "unit": "%", "value_norm": 0.0009, "page": 2, "source_quote": "Cadmium (Cd): 0.0009 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "cadmium 0.0009 % vs limit 0.002 %"}, {"doc_id": "D03", "field": "mercury", "reg_id": "BATT-HG", "value_raw": null, "unit": "%", "value_norm": 0.0, "page": 2, "source_quote": "Mercury (Hg): ND (MDL 0.0001 %)", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury ND (below detection limit) vs limit 0.0005 %"}, {"doc_id": "D03", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "end_user", "unit": null, "value_norm": null, "page": 2, "source_quote": "The battery is user-replaceable without tools via the bottom cover.", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mouse: 'end_user', end-user removal required from 2027-02-18"}, {"doc_id": "D04", "field": "cadmium", "reg_id": "DOC-VALID", "value_raw": "0.0018", "unit": "%", "value_norm": null, "page": 2, "source_quote": "Cadmium (Cd): 0.0018 %", "confidence": "high", "quote_found_in_pdf": 0, "result": "NEEDS_REVIEW", "message": "quote not found on that PDF page (possible hallucination)"}, {"doc_id": "D04", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2026-09-30", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 30 Sep 2026", "confidence": "high", "quote_found_in_pdf": 1, "result": "EXPIRED", "message": "expired on 2026-09-30"}, {"doc_id": "D04", "field": "lead", "reg_id": "BATT-PB", "value_raw": "0.005", "unit": "%", "value_norm": 0.005, "page": 2, "source_quote": "Lead (Pb): 0.005 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "lead 0.005 % vs limit 0.01 %"}, {"doc_id": "D04", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "0.0018", "unit": "%", "value_norm": null, "page": 2, "source_quote": "Cadmium (Cd): 0.0018 %", "confidence": "high", "quote_found_in_pdf": 0, "result": "UNVERIFIED", "message": "cadmium: awaiting human verification before threshold check"}, {"doc_id": "D04", "field": "mercury", "reg_id": "BATT-HG", "value_raw": "0.0002", "unit": "%", "value_norm": 0.0002, "page": 2, "source_quote": "Mercury (Hg): 0.0002 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury 0.0002 % vs limit 0.0005 %"}, {"doc_id": "D04", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "end_user", "unit": null, "value_norm": null, "page": 2, "source_quote": "The battery is user-replaceable using a standard screwdriver.", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "keyboard: 'end_user', end-user removal required from 2027-02-18"}, {"doc_id": "D05", "field": "issue_date", "reg_id": "DOC-VALID", "value_raw": null, "unit": null, "value_norm": null, "page": 1, "source_quote": null, "confidence": "low", "quote_found_in_pdf": null, "result": "NEEDS_REVIEW", "message": "required field missing"}, {"doc_id": "D05", "field": "signatory", "reg_id": "DOC-VALID", "value_raw": null, "unit": null, "value_norm": null, "page": 2, "source_quote": null, "confidence": "low", "quote_found_in_pdf": null, "result": "NEEDS_REVIEW", "message": "required field missing"}, {"doc_id": "D05", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-12-31", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 31 Dec 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D05", "field": "lead", "reg_id": "BATT-PB", "value_raw": "0.006", "unit": "%", "value_norm": 0.006, "page": 2, "source_quote": "Lead (Pb): 0.006 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "lead 0.006 % vs limit 0.01 %"}, {"doc_id": "D05", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "0.001", "unit": "%", "value_norm": 0.001, "page": 2, "source_quote": "Cadmium (Cd): 0.0010 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "cadmium 0.001 % vs limit 0.002 %"}, {"doc_id": "D05", "field": "mercury", "reg_id": "BATT-HG", "value_raw": "0.0001", "unit": "%", "value_norm": 0.0001, "page": 2, "source_quote": "Mercury (Hg): 0.0001 %", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury 0.0001 % vs limit 0.0005 %"}, {"doc_id": "D05", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "end_user", "unit": null, "value_norm": null, "page": 2, "source_quote": "The battery is user-replaceable via a sliding cover.", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "keyboard: 'end_user', end-user removal required from 2027-02-18"}, {"doc_id": "D06", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-07-09", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 09 Jul 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D06", "field": "packaging_heavy_metals", "reg_id": "PPWR-HM", "value_raw": "140.0", "unit": "mg/kg", "value_norm": 140.0, "page": 2, "source_quote": "Sum of lead, cadmium, mercury and hexavalent chromium in the packaging: 140 mg/kg.", "confidence": "high", "quote_found_in_pdf": 1, "result": "FAIL", "message": "packaging heavy metals 140.0 mg/kg vs limit 100"}, {"doc_id": "D07", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-01-02", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 20 Jan 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "NEEDS_REVIEW", "message": "parsed value '2027-01-02' does not match quoted text"}, {"doc_id": "D07", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-01-02", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 20 Jan 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "UNVERIFIED", "message": "expiry date awaiting human verification"}, {"doc_id": "D07", "field": "packaging_heavy_metals", "reg_id": "PPWR-HM", "value_raw": "85.0", "unit": "mg/kg", "value_norm": 85.0, "page": 2, "source_quote": "Sum of lead, cadmium, mercury and hexavalent chromium in the packaging: 85 mg/kg.", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "packaging heavy metals 85.0 mg/kg vs limit 100"}, {"doc_id": "D08", "field": "expiry_date", "reg_id": "DOC-VALID", "value_raw": "2027-11-04", "unit": null, "value_norm": null, "page": 1, "source_quote": "Valid until: 04 Nov 2027", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "valid"}, {"doc_id": "D08", "field": "lead", "reg_id": "BATT-PB", "value_raw": "80.0", "unit": "ppm", "value_norm": 0.008, "page": 2, "source_quote": "Lead (Pb): 80 ppm", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "lead 0.008 % vs limit 0.01 %"}, {"doc_id": "D08", "field": "cadmium", "reg_id": "BATT-CD", "value_raw": "15.0", "unit": "ppm", "value_norm": 0.0015, "page": 2, "source_quote": "Cadmium (Cd): 15 ppm", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "cadmium 0.0015 % vs limit 0.002 %"}, {"doc_id": "D08", "field": "mercury", "reg_id": "BATT-HG", "value_raw": "4.0", "unit": "ppm", "value_norm": 0.0004, "page": 2, "source_quote": "Mercury (Hg): 4 ppm", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mercury 0.0004 % vs limit 0.0005 %"}, {"doc_id": "D08", "field": "battery_replaceability", "reg_id": "BATT-REM", "value_raw": "end_user", "unit": null, "value_norm": null, "page": 2, "source_quote": "The battery is user-replaceable without tools via the bottom cover.", "confidence": "high", "quote_found_in_pdf": 1, "result": "PASS", "message": "mouse: 'end_user', end-user removal required from 2027-02-18"}], "reviews": [{"review_id": 1, "doc_id": "D02", "field": "battery_replaceability", "review_type": "extraction_check", "reason": "AI confidence medium", "page": 2, "source_quote": "The cell is permanently bonded to the housing with adhesive and is not designed to be replaced."}, {"review_id": 2, "doc_id": "D04", "field": "cadmium", "review_type": "extraction_check", "reason": "quote not found on that PDF page (possible hallucination)", "page": 2, "source_quote": "Cadmium (Cd): 0.0018 %"}, {"review_id": 3, "doc_id": "D05", "field": "issue_date", "review_type": "missing_evidence", "reason": "required field missing", "page": 1, "source_quote": null}, {"review_id": 4, "doc_id": "D05", "field": "signatory", "review_type": "missing_evidence", "reason": "required field missing", "page": 2, "source_quote": null}, {"review_id": 5, "doc_id": "D07", "field": "expiry_date", "review_type": "extraction_check", "reason": "parsed value '2027-01-02' does not match quoted text", "page": 1, "source_quote": "Valid until: 20 Jan 2027"}], "products": [{"product_name": "Aero H1 wireless headset", "annual_eu_units": 85000, "annual_eu_revenue_usd": 10200000.0}, {"product_name": "Glide M2 wireless mouse", "annual_eu_units": 140000, "annual_eu_revenue_usd": 8400000.0}, {"product_name": "Key K3 wireless keyboard", "annual_eu_units": 60000, "annual_eu_revenue_usd": 5400000.0}], "parts": [{"part_number": "BAT-101", "description": "Li-ion battery 500 mAh", "used_in": "Aero H1 wireless headset", "product_category": "headset"}, {"part_number": "BAT-201", "description": "Li-ion battery 300 mAh", "used_in": "Glide M2 wireless mouse", "product_category": "mouse"}, {"part_number": "BAT-301", "description": "Li-ion battery 1500 mAh", "used_in": "Key K3 wireless keyboard", "product_category": "keyboard"}, {"part_number": "PKG-01", "description": "Retail box", "used_in": "Aero H1 wireless headset", "product_category": "packaging"}], "quotes": [{"part_number": "BAT-101", "used_in": "Aero H1 wireless headset", "supplier_name": "Anping Battery Tech Co., Ltd.", "unit_price_usd": 2.1, "lead_time_days": 35, "carbon_footprint_kg_co2e": 0.42, "annual_eu_units": 85000}, {"part_number": "BAT-101", "used_in": "Aero H1 wireless headset", "supplier_name": "Riverbend Power Ltd.", "unit_price_usd": 1.98, "lead_time_days": 30, "carbon_footprint_kg_co2e": 0.51, "annual_eu_units": 85000}, {"part_number": "BAT-201", "used_in": "Glide M2 wireless mouse", "supplier_name": "Kestrel Cells Co.", "unit_price_usd": 1.45, "lead_time_days": 28, "carbon_footprint_kg_co2e": 0.39, "annual_eu_units": 140000}, {"part_number": "BAT-201", "used_in": "Glide M2 wireless mouse", "supplier_name": "Riverbend Power Ltd.", "unit_price_usd": 1.52, "lead_time_days": 30, "carbon_footprint_kg_co2e": 0.36, "annual_eu_units": 140000}, {"part_number": "BAT-201", "used_in": "Glide M2 wireless mouse", "supplier_name": "Anping Battery Tech Co., Ltd.", "unit_price_usd": 1.6, "lead_time_days": 35, "carbon_footprint_kg_co2e": 0.29, "annual_eu_units": 140000}, {"part_number": "BAT-301", "used_in": "Key K3 wireless keyboard", "supplier_name": "Northgate Energy Inc.", "unit_price_usd": 2.4, "lead_time_days": 40, "carbon_footprint_kg_co2e": 0.88, "annual_eu_units": 60000}, {"part_number": "BAT-301", "used_in": "Key K3 wireless keyboard", "supplier_name": "Sunfield Battery Co.", "unit_price_usd": 2.3, "lead_time_days": 45, "carbon_footprint_kg_co2e": 0.74, "annual_eu_units": 60000}, {"part_number": "PKG-01", "used_in": "Aero H1 wireless headset", "supplier_name": "Lumen Pack Co.", "unit_price_usd": 0.38, "lead_time_days": 14, "carbon_footprint_kg_co2e": 0.18, "annual_eu_units": 85000}, {"part_number": "PKG-01", "used_in": "Aero H1 wireless headset", "supplier_name": "Fernhill Paper Ltd.", "unit_price_usd": 0.41, "lead_time_days": 18, "carbon_footprint_kg_co2e": 0.12, "annual_eu_units": 85000}], "assumptions": [{"name": "premium_expired", "value": 0.05}, {"name": "premium_pending_review", "value": 0.03}, {"name": "premium_expiring", "value": 0.01}, {"name": "transit_buffer_days", "value": 14.0}], "audit": [{"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "-", "action": "accuracy", "detail": "field 96.9 %, document 75.0 %"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D08", "action": "status", "detail": "COMPLIANT"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D08", "action": "normalized", "detail": "mercury: 4.0 ppm -> 0.0004 %"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D08", "action": "normalized", "detail": "cadmium: 15.0 ppm -> 0.0015 %"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D08", "action": "normalized", "detail": "lead: 80.0 ppm -> 0.008 %"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D08", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D07", "action": "status", "detail": "NEEDS_REVIEW"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D07", "action": "UNVERIFIED", "detail": "expiry_date: expiry date awaiting human verification"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D07", "action": "NEEDS_REVIEW", "detail": "expiry_date: parsed value '2027-01-02' does not match quoted text"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D07", "action": "loaded", "detail": "packaging_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D06", "action": "status", "detail": "BLOCKED"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D06", "action": "FAIL", "detail": "packaging_heavy_metals: packaging heavy metals 140.0 mg/kg vs limit 100"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D06", "action": "loaded", "detail": "packaging_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D05", "action": "status", "detail": "NEEDS_REVIEW"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D05", "action": "NEEDS_REVIEW", "detail": "signatory: required field missing"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D05", "action": "NEEDS_REVIEW", "detail": "issue_date: required field missing"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D05", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D04", "action": "status", "detail": "EXPIRED"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D04", "action": "UNVERIFIED", "detail": "cadmium: cadmium: awaiting human verification before threshold check"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D04", "action": "EXPIRED", "detail": "expiry_date: expired on 2026-09-30"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D04", "action": "NEEDS_REVIEW", "detail": "cadmium: quote not found on that PDF page (possible hallucination)"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D04", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D03", "action": "status", "detail": "BLOCKED"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D03", "action": "FAIL", "detail": "lead: lead 0.015 % vs limit 0.01 %"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D03", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D02", "action": "status", "detail": "BLOCKED"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D02", "action": "FAIL", "detail": "battery_replaceability: mouse: 'not_replaceable', end-user removal required from 2027-02-18"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D02", "action": "NEEDS_REVIEW", "detail": "battery_replaceability: AI confidence medium"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D02", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D01", "action": "status", "detail": "COMPLIANT"}, {"logged_at": "2026-12-24 09:00:00", "actor": "rule_engine", "doc_id": "D01", "action": "INFO", "detail": "battery_replaceability: headset: check Art. 11 exemption criteria (wet-environment / professional-use guidance)"}, {"logged_at": "2026-12-24 09:00:00", "actor": "pipeline", "doc_id": "D01", "action": "loaded", "detail": "battery_declaration, 2 PDF pages"}], "acc": 96.875};
+const PREM = Object.fromEntries(D.assumptions.map(a=>[a.name,a.value]));
+const initial = () => D.reviews.map(r=>({...r, status:"PENDING", note:"", corrected_value:"", reviewer:null}));
+let reviews = initial();
+let extraAudit = [];
+
+const esc = s => s==null ? "" : String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now = () => { const d=new Date(), p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+const addDays = (iso, days) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+
+function docStatus(doc_id){
+  const f = D.facts.filter(x=>x.doc_id===doc_id), rv = reviews.filter(x=>x.doc_id===doc_id);
+  if (f.some(x=>x.result==="FAIL")) return "BLOCKED";
+  if (rv.some(x=>x.status==="REJECTED")) return "REJECTED_REQUEST_NEW_DOC";
+  if (f.some(x=>x.result==="EXPIRED")) return "EXPIRED";
+  if (rv.some(x=>x.status==="PENDING")) return "NEEDS_REVIEW";
+  if (f.some(x=>x.result==="EXPIRING")) return "EXPIRING";
+  return "COMPLIANT";
+}
+const RISK = {BLOCKED:100, REJECTED_REQUEST_NEW_DOC:80, EXPIRED:60, NEEDS_REVIEW:50, EXPIRING:20, COMPLIANT:0};
+function docRows(){
+  return D.docs.map(d=>{
+    const status = docStatus(d.doc_id);
+    const msgs = D.facts.filter(x=>x.doc_id===d.doc_id && ["FAIL","EXPIRED","EXPIRING"].includes(x.result)).map(x=>x.message);
+    return {...d, status, risk_score:RISK[status], issues: msgs.length? msgs.join("; ") : null};
+  });
+}
+function sourcing(){
+  const docs = docRows();
+  return D.quotes.map(q=>{
+    const r = docs.find(d=>d.part_number===q.part_number && d.supplier_name===q.supplier_name);
+    const status = r? r.status : "NO_EVIDENCE";
+    const risk = r? r.risk_score : 90;
+    const issues = !r ? "no declaration on file" : r.issues ? r.issues : status==="NEEDS_REVIEW" ? "pending human review" : status==="REJECTED_REQUEST_NEW_DOC" ? "rejected in review, new document requested" : "";
+    const prem = {EXPIRED:PREM.premium_expired, NEEDS_REVIEW:PREM.premium_pending_review, EXPIRING:PREM.premium_expiring}[status] || 0;
+    const rac = ["BLOCKED","REJECTED_REQUEST_NEW_DOC","NO_EVIDENCE"].includes(status) ? null : Math.round(q.unit_price_usd*(1+prem)*1000)/1000;
+    const rec = ["BLOCKED","REJECTED_REQUEST_NEW_DOC"].includes(status) ? "Not eligible for EU" : status==="NO_EVIDENCE" ? "Request declaration first" : ["EXPIRED","NEEDS_REVIEW"].includes(status) ? "Eligible after fix" : "Eligible";
+    return {...q, annual_spend_usd: Math.round(q.unit_price_usd * q.annual_eu_units), expiry_date: r? r.expiry_date : null, evidence_doc: r? r.doc_id : "-", status, risk_score:risk, risk_adjusted_cost_usd:rac, recommendation:rec, issues};
+  });
+}
+function bomRisk(src){
+  return D.products.map(fp=>{
+    const parts = D.parts.filter(p=>p.used_in===fp.product_name);
+    let ready = 0, fixable = 0, exposed = [];
+    parts.forEach(p=>{
+      const qs = src.filter(s=>s.part_number===p.part_number);
+      const hasElig = qs.some(s=>s.recommendation==="Eligible");
+      const hasFix = qs.some(s=>["Eligible","Eligible after fix"].includes(s.recommendation));
+      if (hasElig) ready++; else exposed.push(p.part_number);
+      if (hasFix) fixable++;
+    });
+    const eu_readiness = ready===parts.length ? "READY" : fixable===parts.length ? "AT_RISK_NEEDS_FIX" : "BLOCKED";
+    return {...fp, bom_parts: parts.length, parts_ready: ready, eu_readiness, exposed_parts: exposed.length? exposed.join(", ") : "-"};
+  });
+}
+function earlyWarnings(src){
+  const buf = Math.round(PREM.transit_buffer_days || 14);
+  const pending = (doc, field) => reviews.some(r=>r.doc_id===doc && r.field===field && r.status==="PENDING");
+  return src.filter(s=>!["BLOCKED","REJECTED_REQUEST_NEW_DOC"].includes(s.status)).map(s=>{
+    const arr = addDays(D.as_of, s.lead_time_days + buf);
+    const doc = s.evidence_doc;
+    const remConfirmed = D.facts.some(f=>f.doc_id===doc && f.field==="battery_replaceability" && ["PASS","INFO"].includes(f.result)) && !pending(doc, "battery_replaceability");
+    const expiryVerified = !pending(doc, "expiry_date");
+    const fix = reviews.find(r=>r.doc_id===doc && r.field==="expiry_date" && r.status==="APPROVED" && r.corrected_value);
+    const expiry = fix ? fix.corrected_value : s.expiry_date;
+    let alert_level = "OK", alert_reason = "No delivery-window conflict";
+    if (s.part_number.startsWith("BAT-") && !remConfirmed && arr >= D.rem_date){
+      alert_level = "CRITICAL"; alert_reason = `End-user removability not confirmed, and the next shipment arrives after the ${D.rem_date} requirement; escalate within 5 business days`;
+    } else if (expiryVerified && expiry && arr >= expiry){
+      alert_level = "CRITICAL"; alert_reason = `Declaration expires (${expiry}) before next shipment arrives in EU`;
+    } else if (!expiryVerified){
+      alert_level = "WARNING"; alert_reason = "Expiry date awaiting human verification; confirm it before the next PO";
+    } else if (["EXPIRED","NEEDS_REVIEW","EXPIRING","NO_EVIDENCE"].includes(s.status)){
+      alert_level = "WARNING"; alert_reason = `Documentation action needed before next PO (${s.status})`;
+    }
+    return {alert_level, part_number:s.part_number, used_in:s.used_in, supplier_name:s.supplier_name, lead_time_days:s.lead_time_days, earliest_eu_arrival:arr, status:s.status, alert_reason};
+  });
+}
+function table(cols, rows){
+  let h = "<table><tr>"+cols.map(c=>`<th>${esc(c.l||c.k)}</th>`).join("")+"</tr>";
+  rows.forEach(r=>{ h += "<tr>"+cols.map(c=>{ const v=r[c.k]; const none=v==null||v===""; const txt = none? "None" : (c.f? c.f(v) : v);
+    return `<td class="${c.n?"num":""} ${none?"none":""}">${esc(txt)}</td>`; }).join("")+"</tr>"; });
+  return h+"</table>";
+}
+const usd2 = v=>v.toFixed(2), usd3 = v=>v.toFixed(3), usd0 = v=>"$"+Math.round(v).toLocaleString("en-US"), int0 = v=>Math.round(v).toLocaleString("en-US");
+
+function renderOverview(){
+  const docs = docRows(), src = sourcing(), bom = bomRisk(src), ews = earlyWarnings(src);
+  const usable = docs.filter(d=>["COMPLIANT","EXPIRING"].includes(d.status)).length;
+  const revRisk = bom.filter(b=>b.eu_readiness!=="READY").reduce((a,b)=>a+b.annual_eu_revenue_usd, 0);
+  const critEW = ews.filter(e=>e.alert_level==="CRITICAL").length;
+  const pending = reviews.filter(r=>r.status==="PENDING").length;
+  const m = [["EU revenue at risk", "$"+(revRisk/1e6).toFixed(1)+"M"],["Critical early warnings", critEW],["Usable as evidence", Math.round(100*usable/docs.length)+"%"],["Reviews pending", pending],["Guardrail benchmark", D.acc.toFixed(1)+"%"]];
+  document.getElementById("metrics").innerHTML = m.map(x=>`<div class="metric"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join("");
+  document.getElementById("bomtable").innerHTML = table([{k:"product_name",l:"Product"},{k:"bom_parts",l:"BOM parts",n:1},{k:"parts_ready",l:"Parts ready",n:1},{k:"annual_eu_units",l:"Annual EU units",n:1,f:int0},{k:"annual_eu_revenue_usd",l:"Annual EU revenue",n:1,f:usd0},{k:"eu_readiness",l:"EU readiness"},{k:"exposed_parts",l:"Exposed parts"}], bom);
+  const activeEW = ews.filter(e=>e.alert_level!=="OK").sort((a,b)=>a.alert_level.localeCompare(b.alert_level));
+  document.getElementById("ewtable").innerHTML = activeEW.length ? table([{k:"alert_level",l:"Level"},{k:"part_number",l:"Part"},{k:"used_in",l:"Product"},{k:"supplier_name",l:"Supplier"},{k:"lead_time_days",l:"Lead time (d)",n:1},{k:"earliest_eu_arrival",l:"Earliest EU arrival"},{k:"status",l:"Status"},{k:"alert_reason",l:"Alert"}], activeEW) : `<div class="alert info">No active early-warning alerts.</div>`;
+  const counts = {}; docs.forEach(d=>counts[d.status]=(counts[d.status]||0)+1);
+  const keys = Object.keys(counts).sort(); const max = Math.max(...Object.values(counts));
+  const W=900,H=260,pl=40,pb=70,bw=(W-pl-20)/keys.length;
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Documents by status">`;
+  for(let i=0;i<=max;i++){ const y=H-pb-(H-pb-20)*i/max; s+=`<line x1="${pl}" x2="${W-10}" y1="${y}" y2="${y}" stroke="rgba(49,51,63,.1)"/><text x="${pl-8}" y="${y+4}" font-size="12" text-anchor="end" fill="rgba(49,51,63,.6)">${i}</text>`; }
+  keys.forEach((k,i)=>{ const h=(H-pb-20)*counts[k]/max, x=pl+i*bw+bw*0.15; s+=`<rect x="${x}" y="${H-pb-h}" width="${bw*0.7}" height="${h}" fill="#0068C9"/><text x="${x+bw*0.35}" y="${H-pb+18}" font-size="12" text-anchor="middle" fill="#31333F">${k}</text>`; });
+  s+=`<text x="${W/2}" y="${H-12}" font-size="12" text-anchor="middle" fill="rgba(49,51,63,.6)">status</text></svg>`;
+  document.getElementById("bars").innerHTML = s;
+  const rows = docs.slice().sort((a,b)=>b.risk_score-a.risk_score);
+  document.getElementById("doctable").innerHTML = table([{k:"doc_id"},{k:"supplier_name"},{k:"part_number"},{k:"expiry_date"},{k:"status"},{k:"risk_score",n:1},{k:"issues"}], rows);
+}
+
+function renderSourcing(){
+  const part = document.getElementById("part").value.split(" — ")[0];
+  const m = sourcing().filter(s=>s.part_number===part).sort((a,b)=>a.unit_price_usd-b.unit_price_usd);
+  document.getElementById("quotes").innerHTML = table([{k:"supplier_name"},{k:"unit_price_usd",l:"Unit ($)",n:1,f:usd2},{k:"lead_time_days",l:"Lead (d)",n:1},{k:"carbon_footprint_kg_co2e",l:"PCF (kg CO2e)",n:1,f:usd2},{k:"annual_spend_usd",l:"Annual spend",n:1,f:usd0},{k:"evidence_doc",l:"Doc"},{k:"status"},{k:"risk_score",l:"Risk",n:1},{k:"risk_adjusted_cost_usd",l:"Risk-adj ($)",n:1,f:usd3},{k:"recommendation"},{k:"issues"}], m);
+  const colors=["#0068C9","#83C9FF","#FF2B2B","#FFABAB","#29B09D"];
+  const W=900,H=300,pl=50,pb=50,pr=20,pt=20;
+  const xs=m.map(r=>r.unit_price_usd), xmin=Math.min(...xs), xmax=Math.max(...xs), pad=(xmax-xmin||0.1)*0.25;
+  const x0=xmin-pad, x1=xmax+pad, X=v=>pl+(W-pl-pr)*(v-x0)/(x1-x0), Y=v=>H-pb-(H-pb-pt)*v/100;
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Unit price versus risk score">`;
+  [0,25,50,75,100].forEach(v=>{ s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(49,51,63,.1)"/><text x="${pl-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="rgba(49,51,63,.6)">${v}</text>`; });
+  for(let i=0;i<=4;i++){ const v=x0+(x1-x0)*i/4; s+=`<text x="${X(v)}" y="${H-pb+18}" font-size="12" text-anchor="middle" fill="rgba(49,51,63,.6)">${v.toFixed(2)}</text>`; }
+  s+=`<text x="${(W+pl)/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="rgba(49,51,63,.6)">unit_price_usd</text><text x="14" y="${(H-pb)/2}" font-size="12" fill="rgba(49,51,63,.6)" transform="rotate(-90 14 ${(H-pb)/2})" text-anchor="middle">risk_score</text>`;
+  m.forEach((r,i)=>{ s+=`<circle cx="${X(r.unit_price_usd)}" cy="${Y(r.risk_score)}" r="7" fill="${colors[i%5]}" opacity=".9"><title>${esc(r.supplier_name)}: $${r.unit_price_usd.toFixed(2)}, risk ${r.risk_score}, PCF ${r.carbon_footprint_kg_co2e.toFixed(2)} kg CO2e</title></circle>`; });
+  s+="</svg>";
+  const legend = m.map((r,i)=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:13px"><span style="width:10px;height:10px;border-radius:50%;background:${colors[i%5]}"></span>${esc(r.supplier_name)}</span>`).join("");
+  document.getElementById("scatter").innerHTML = s + `<div style="margin:-4px 0 14px">${legend}</div>`;
+  const ok = m.filter(r=>r.risk_adjusted_cost_usd!=null).sort((a,b)=>a.risk_adjusted_cost_usd-b.risk_adjusted_cost_usd);
+  const cheapest = m[0];
+  if (ok.length){
+    const delta = Math.round((ok[0].unit_price_usd - cheapest.unit_price_usd) * ok[0].annual_eu_units);
+    document.getElementById("verdict").innerHTML = `<div class="alert success">Cheapest quote: ${esc(cheapest.supplier_name)} at $${cheapest.unit_price_usd.toFixed(2)}. Best risk-adjusted option: ${esc(ok[0].supplier_name)} at $${ok[0].risk_adjusted_cost_usd.toFixed(3)} (${ok[0].recommendation}; annualized unit-price delta vs. cheapest: $${delta.toLocaleString("en-US")}/yr, PCF: ${ok[0].carbon_footprint_kg_co2e.toFixed(2)} kg CO2e/unit).</div>`;
+  } else {
+    document.getElementById("verdict").innerHTML = `<div class="alert warning">No supplier for this part is eligible yet: request or fix documents before awarding.</div>`;
+  }
+}
+
+function renderQueue(){
+  const pend = reviews.filter(r=>r.status==="PENDING");
+  const decided = reviews.length - pend.length;
+  document.getElementById("resetline").innerHTML = decided ? `${decided} decision(s) made in this browser. <button id="resetbtn">Reset demo</button>` : "Try it: verify or reject a queued item, then check Executive overview and Sourcing decision matrix.";
+  if (decided) document.getElementById("resetbtn").onclick = ()=>{ reviews = initial(); extraAudit = []; renderAll(); };
+  if (!pend.length){ document.getElementById("queue").innerHTML = `<div class="alert info">No pending reviews.</div>`; return; }
+  document.getElementById("queue").innerHTML = pend.map(r=>{
+    const doc = D.docs.find(d=>d.doc_id===r.doc_id);
+    const missing = r.review_type === "missing_evidence";
+    const badge = missing ? "Missing evidence" : "Extraction check";
+    return `<div class="card"><div><b>${r.doc_id}</b> · ${esc(doc.supplier_name)} · ${doc.part_number} · field <code>${r.field}</code> · page ${r.page}<span class="badge">${badge}</span></div>
+      <div>Reason: ${esc(r.reason)}</div>
+      <pre>${esc(r.source_quote || "(no quote: value missing in the document)")}</pre>
+      ${missing ? "" : `<div style="margin-bottom:8px"><label class="lbl" for="c${r.review_id}">Verified / corrected value (optional)</label><input type="text" id="c${r.review_id}" placeholder="e.g. 0.0008 % or 2027-01-20"></div>`}
+      <label class="lbl" for="n${r.review_id}">Note</label><input type="text" id="n${r.review_id}">
+      <div class="btns">
+        ${missing ? `<span class="muted">Missing required evidence cannot be approved without a new document.</span>` : `<button class="btn" data-id="${r.review_id}" data-d="APPROVED">Approve &amp; verify</button>`}
+        <button class="btn" data-id="${r.review_id}" data-d="REJECTED">Reject &amp; request new doc</button>
+      </div></div>`;
+  }).join("");
+  document.querySelectorAll("#queue .btn").forEach(b=>b.onclick=()=>{
+    const r = reviews.find(x=>x.review_id==b.dataset.id); const note = document.getElementById("n"+r.review_id).value;
+    const corrEl = document.getElementById("c"+r.review_id); const corr = corrEl ? corrEl.value : "";
+    const who = document.getElementById("reviewer").value || "reviewer";
+    r.status=b.dataset.d; r.note=note; r.corrected_value=corr; r.reviewer=who;
+    const detail = b.dataset.d==="APPROVED" ? `${r.field}: verified=${corr||"as-extracted"}` + (note?` (${note})`:"") : `${r.field}: ${note||"new declaration requested"}`;
+    extraAudit.unshift({logged_at:now(), actor:who, doc_id:r.doc_id, action:"review_"+b.dataset.d.toLowerCase(), detail});
+    renderAll();
+  });
+}
+function renderLineage(){
+  const doc = document.getElementById("doc").value;
+  document.getElementById("lineage").innerHTML = table([{k:"field"},{k:"reg_id"},{k:"value_raw"},{k:"unit"},{k:"value_norm",n:1},{k:"page",n:1},{k:"source_quote"},{k:"confidence"},{k:"quote_found_in_pdf",n:1},{k:"result"},{k:"message"}], D.facts.filter(f=>f.doc_id===doc));
+}
+function renderAudit(){
+  document.getElementById("audit").innerHTML = table([{k:"logged_at"},{k:"actor"},{k:"doc_id"},{k:"action"},{k:"detail"}], extraAudit.concat(D.audit));
+}
+function renderAll(){ renderOverview(); renderSourcing(); renderQueue(); renderLineage(); renderAudit(); }
+
+const parts = [...new Set(D.quotes.map(q=>q.part_number+" — "+q.used_in))].sort();
+const sel = document.getElementById("part");
+sel.innerHTML = parts.map(p=>`<option>${esc(p)}</option>`).join("");
+const want = new URLSearchParams(location.search).get("part") || "BAT-201";
+sel.value = parts.find(p=>p.startsWith(want)) || parts[0];
+sel.onchange = renderSourcing;
+const dsel = document.getElementById("doc");
+dsel.innerHTML = D.docs.map(d=>`<option>${d.doc_id}</option>`).join(""); dsel.value="D04"; dsel.onchange = renderLineage;
+
+function openTab(t){ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===t)); }
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>openTab(b.dataset.t));
+renderAll();
+openTab(new URLSearchParams(location.search).get("tab") || "t2");
+</script>
+</body>
+</html>

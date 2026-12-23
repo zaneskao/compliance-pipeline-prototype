@@ -1,0 +1,19 @@
+{
+  "_note": "Which parts of each regulation the pipeline reads. Official Journal texts as published; later amendments are not included.",
+  "documents": {
+    "BATT": {"file": "EU_2023-1542_Batteries_Regulation.pdf",
+             "title": "Regulation (EU) 2023/1542 on batteries and waste batteries",
+             "source": "OJ L 191, 28.7.2023, ELI: http://data.europa.eu/eli/reg/2023/1542/oj"},
+    "PPWR": {"file": "EU_2025-40_Packaging_Regulation_PPWR.pdf",
+             "title": "Regulation (EU) 2025/40 on packaging and packaging waste (PPWR)",
+             "source": "OJ L, 22.1.2025, ELI: http://data.europa.eu/eli/reg/2025/40/oj"}
+  },
+  "sections": [
+    {"id": "BATT-Art6",   "doc": "BATT", "start": "Article 6\\s*\\n\\s*Restrictions on substances",          "end": "\\nArticle 7\\s*\\n"},
+    {"id": "BATT-Art11",  "doc": "BATT", "start": "Article 11\\s*\\n\\s*Removability",                       "end": "\\nArticle 12\\s*\\n"},
+    {"id": "BATT-Art96",  "doc": "BATT", "start": "Article 96\\s*\\n\\s*Entry into force",                  "end": "Done at Strasbourg"},
+    {"id": "BATT-AnnexI", "doc": "BATT", "start": "ANNEX I\\s*\\n\\s*RESTRICTION ON SUBSTANCES",            "end": "ANNEX II"},
+    {"id": "PPWR-Art5",   "doc": "PPWR", "start": "Article 5\\s*\\n\\s*Requirements for substances in packaging", "end": "\\nArticle 6\\s*\\n\\s*Recyclable packaging"},
+    {"id": "PPWR-Art71",  "doc": "PPWR", "start": "Article 71\\s*\\n\\s*Entry into force",                  "end": "Done at Brussels"}
+  ]
+}

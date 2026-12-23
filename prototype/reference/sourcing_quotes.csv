@@ -1,0 +1,10 @@
+part_number,supplier_name,unit_price_usd,lead_time_days,carbon_footprint_kg_co2e
+BAT-101,"Anping Battery Tech Co., Ltd.",2.1,35,0.42
+BAT-101,Riverbend Power Ltd.,1.98,30,0.51
+BAT-201,Kestrel Cells Co.,1.45,28,0.39
+BAT-201,Riverbend Power Ltd.,1.52,30,0.36
+BAT-201,"Anping Battery Tech Co., Ltd.",1.6,35,0.29
+BAT-301,Northgate Energy Inc.,2.4,40,0.88
+BAT-301,Sunfield Battery Co.,2.3,45,0.74
+PKG-01,Lumen Pack Co.,0.38,14,0.18
+PKG-01,Fernhill Paper Ltd.,0.41,18,0.12

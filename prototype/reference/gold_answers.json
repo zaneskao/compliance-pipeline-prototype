@@ -1,0 +1,523 @@
+[
+ {
+  "doc_id": "D01",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Anping Battery Tech Co., Ltd.",
+    "page": 1,
+    "quote": "Anping Battery Tech Co., Ltd.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-101",
+    "page": 1,
+    "quote": "Part number: BAT-101",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-08-15",
+    "page": 1,
+    "quote": "Date of issue: 15 Aug 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-08-14",
+    "page": 1,
+    "quote": "Valid until: 14 Aug 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Lin Wei-Ting, QA Manager",
+    "page": 2,
+    "quote": "Lin Wei-Ting, QA Manager",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "professional",
+    "page": 2,
+    "quote": "The battery can be removed and replaced by independent professionals using commonly available tools.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 0.004,
+    "unit": "%",
+    "page": 2,
+    "quote": "Lead (Pb): 0.004 %",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 0.0008,
+    "unit": "%",
+    "page": 2,
+    "quote": "Cadmium (Cd): 0.0008 %",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": 0.0001,
+    "unit": "%",
+    "page": 2,
+    "quote": "Mercury (Hg): 0.0001 %",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D02",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Riverbend Power Ltd.",
+    "page": 1,
+    "quote": "Riverbend Power Ltd.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-201",
+    "page": 1,
+    "quote": "Part number: BAT-201",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-09-02",
+    "page": 1,
+    "quote": "Date of issue: 02 Sep 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-09-01",
+    "page": 1,
+    "quote": "Valid until: 01 Sep 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Grace Holloway, Compliance Lead",
+    "page": 2,
+    "quote": "Grace Holloway, Compliance Lead",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "not_replaceable",
+    "page": 2,
+    "quote": "The cell is permanently bonded to the housing with adhesive and is not designed to be replaced.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 0.003,
+    "unit": "%",
+    "page": 2,
+    "quote": "Lead (Pb): 0.003 %",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 0.001,
+    "unit": "%",
+    "page": 2,
+    "quote": "Cadmium (Cd): 0.001 %",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": 0.0002,
+    "unit": "%",
+    "page": 2,
+    "quote": "Mercury (Hg): 0.0002 %",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D03",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Kestrel Cells Co.",
+    "page": 1,
+    "quote": "Kestrel Cells Co.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-201",
+    "page": 1,
+    "quote": "Part number: BAT-201",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-10-20",
+    "page": 1,
+    "quote": "Date of issue: 20 Oct 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-10-19",
+    "page": 1,
+    "quote": "Valid until: 19 Oct 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Daniel Ko, Quality Director",
+    "page": 2,
+    "quote": "Daniel Ko, Quality Director",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "end_user",
+    "page": 2,
+    "quote": "The battery is user-replaceable without tools via the bottom cover.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 0.015,
+    "unit": "%",
+    "page": 2,
+    "quote": "Lead (Pb): 0.015 %",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 0.0009,
+    "unit": "%",
+    "page": 2,
+    "quote": "Cadmium (Cd): 0.0009 %",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": null,
+    "unit": "%",
+    "qualifier": "ND",
+    "page": 2,
+    "quote": "Mercury (Hg): ND (MDL 0.0001 %)",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D04",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Northgate Energy Inc.",
+    "page": 1,
+    "quote": "Northgate Energy Inc.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-301",
+    "page": 1,
+    "quote": "Part number: BAT-301",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2025-10-01",
+    "page": 1,
+    "quote": "Date of issue: 01 Oct 2025",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2026-09-30",
+    "page": 1,
+    "quote": "Valid until: 30 Sep 2026",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Priya Nair, Regulatory Affairs",
+    "page": 2,
+    "quote": "Priya Nair, Regulatory Affairs",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "end_user",
+    "page": 2,
+    "quote": "The battery is user-replaceable using a standard screwdriver.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 0.005,
+    "unit": "%",
+    "page": 2,
+    "quote": "Lead (Pb): 0.005 %",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 0.0008,
+    "unit": "%",
+    "page": 2,
+    "quote": "Cadmium (Cd): 0.0008 %",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": 0.0002,
+    "unit": "%",
+    "page": 2,
+    "quote": "Mercury (Hg): 0.0002 %",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D05",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Sunfield Battery Co.",
+    "page": 1,
+    "quote": "Sunfield Battery Co.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-301",
+    "page": 1,
+    "quote": "Part number: BAT-301",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": null,
+    "page": 1,
+    "quote": null,
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-12-31",
+    "page": 1,
+    "quote": "Valid until: 31 Dec 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": null,
+    "page": 2,
+    "quote": null,
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "end_user",
+    "page": 2,
+    "quote": "The battery is user-replaceable via a sliding cover.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 0.006,
+    "unit": "%",
+    "page": 2,
+    "quote": "Lead (Pb): 0.006 %",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 0.001,
+    "unit": "%",
+    "page": 2,
+    "quote": "Cadmium (Cd): 0.0010 %",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": 0.0001,
+    "unit": "%",
+    "page": 2,
+    "quote": "Mercury (Hg): 0.0001 %",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D06",
+  "document_type": "packaging_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Lumen Pack Co.",
+    "page": 1,
+    "quote": "Lumen Pack Co.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "PKG-01",
+    "page": 1,
+    "quote": "Part number: PKG-01",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-07-10",
+    "page": 1,
+    "quote": "Date of issue: 10 Jul 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-07-09",
+    "page": 1,
+    "quote": "Valid until: 09 Jul 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Tom Becker, Sales Engineering",
+    "page": 2,
+    "quote": "Tom Becker, Sales Engineering",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": 140.0,
+    "unit": "mg/kg",
+    "page": 2,
+    "quote": "Sum of lead, cadmium, mercury and hexavalent chromium in the packaging: 140 mg/kg.",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": null,
+    "confidence": "high"
+   },
+   "lead": {
+    "value": null,
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": null,
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D07",
+  "document_type": "packaging_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Fernhill Paper Ltd.",
+    "page": 1,
+    "quote": "Fernhill Paper Ltd.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "PKG-01",
+    "page": 1,
+    "quote": "Part number: PKG-01",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-01-21",
+    "page": 1,
+    "quote": "Date of issue: 21 Jan 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-01-20",
+    "page": 1,
+    "quote": "Valid until: 20 Jan 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Hannah Moss, EHS Officer",
+    "page": 2,
+    "quote": "Hannah Moss, EHS Officer",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": 85.0,
+    "unit": "mg/kg",
+    "page": 2,
+    "quote": "Sum of lead, cadmium, mercury and hexavalent chromium in the packaging: 85 mg/kg.",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": null,
+    "confidence": "high"
+   },
+   "lead": {
+    "value": null,
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": null,
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "doc_id": "D08",
+  "document_type": "battery_declaration",
+  "fields": {
+   "supplier_name": {
+    "value": "Anping Battery Tech Co., Ltd.",
+    "page": 1,
+    "quote": "Anping Battery Tech Co., Ltd.",
+    "confidence": "high"
+   },
+   "part_number": {
+    "value": "BAT-201",
+    "page": 1,
+    "quote": "Part number: BAT-201",
+    "confidence": "high"
+   },
+   "issue_date": {
+    "value": "2026-11-05",
+    "page": 1,
+    "quote": "Date of issue: 05 Nov 2026",
+    "confidence": "high"
+   },
+   "expiry_date": {
+    "value": "2027-11-04",
+    "page": 1,
+    "quote": "Valid until: 04 Nov 2027",
+    "confidence": "high"
+   },
+   "signatory": {
+    "value": "Lin Wei-Ting, QA Manager",
+    "page": 2,
+    "quote": "Lin Wei-Ting, QA Manager",
+    "confidence": "high"
+   },
+   "battery_replaceability": {
+    "value": "end_user",
+    "page": 2,
+    "quote": "The battery is user-replaceable without tools via the bottom cover.",
+    "confidence": "high"
+   },
+   "lead": {
+    "value": 80.0,
+    "unit": "ppm",
+    "page": 2,
+    "quote": "Lead (Pb): 80 ppm",
+    "confidence": "high"
+   },
+   "cadmium": {
+    "value": 15.0,
+    "unit": "ppm",
+    "page": 2,
+    "quote": "Cadmium (Cd): 15 ppm",
+    "confidence": "high"
+   },
+   "mercury": {
+    "value": 4.0,
+    "unit": "ppm",
+    "page": 2,
+    "quote": "Mercury (Hg): 4 ppm",
+    "confidence": "high"
+   },
+   "packaging_heavy_metals": {
+    "value": null,
+    "confidence": "high"
+   }
+  }
+ }
+]

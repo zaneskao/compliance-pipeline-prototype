@@ -1,0 +1,20 @@
+You are reading excerpts of EU regulations for a supplier compliance system.
+
+The excerpts below are copied from the official PDFs. Each page starts with a line "=== <SECTION> | PAGE <n> ===".
+
+Fill one record for each requirement in this list, and nothing else:
+
+  BATT-HG   mercury limit in batteries                     (Regulation (EU) 2023/1542)
+  BATT-CD   cadmium limit in portable batteries            (Regulation (EU) 2023/1542)
+  BATT-PB   lead limit in portable batteries               (Regulation (EU) 2023/1542)
+  BATT-REM  end-user removability of portable batteries    (Regulation (EU) 2023/1542)
+  PPWR-HM   heavy metals (Pb + Cd + Hg + Cr(VI)) in packaging  (Regulation (EU) 2025/40)
+
+For each record:
+- threshold: the numeric limit and its unit as printed ("%" or "mg/kg"). Convert decimal commas to points (0,01 -> 0.01). If the requirement has no numeric limit, set value and unit to null.
+- applies_from: the date the requirement applies from. If the requirement itself names a date, use it. Otherwise use the date in the article on application of the regulation that covers it.
+- For threshold and applies_from, give the page number and copy the supporting text exactly as it appears in the excerpt (one sentence or less, on a single page). Do not reword the quote.
+- confidence: "high" only if the text states the value directly; otherwise "medium" or "low".
+- Never guess. If a value is not in the excerpts, set it to null with confidence "low".
+
+Return a JSON array of records that follow the RegulationRule schema in schema.py.

@@ -1,0 +1,5 @@
+part_number,description,used_in,product_category
+BAT-101,Li-ion battery 500 mAh,Aero H1 wireless headset,headset
+BAT-201,Li-ion battery 300 mAh,Glide M2 wireless mouse,mouse
+BAT-301,Li-ion battery 1500 mAh,Key K3 wireless keyboard,keyboard
+PKG-01,Retail box,Aero H1 wireless headset,packaging

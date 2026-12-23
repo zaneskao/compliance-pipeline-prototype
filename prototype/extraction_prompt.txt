@@ -1,0 +1,29 @@
+You are extracting data from supplier compliance declarations. I attached 8 PDF files.
+Return ONLY a JSON array (no explanation, no markdown fences), one object per PDF, in this exact shape:
+
+[
+  {
+    "doc_id": "D01",                       // the D-number at the start of the file name
+    "document_type": "battery_declaration", // or "packaging_declaration"
+    "fields": {
+      "supplier_name":          {"value": "...", "page": 1, "quote": "...", "confidence": "high"},
+      "part_number":            {"value": "...", "page": 1, "quote": "...", "confidence": "high"},
+      "issue_date":             {"value": "YYYY-MM-DD", "page": 1, "quote": "...", "confidence": "high"},
+      "expiry_date":            {"value": "YYYY-MM-DD", "page": 1, "quote": "...", "confidence": "high"},
+      "signatory":              {"value": "...", "page": 2, "quote": "...", "confidence": "high"},
+      "battery_replaceability": {"value": "end_user | professional | not_replaceable", "page": 2, "quote": "...", "confidence": "high"},
+      "lead":                   {"value": 0.0, "unit": "% or ppm", "page": 2, "quote": "...", "confidence": "high"},
+      "cadmium":                {"value": 0.0, "unit": "% or ppm", "page": 2, "quote": "...", "confidence": "high"},
+      "mercury":                {"value": 0.0, "unit": "% or ppm", "page": 2, "quote": "...", "confidence": "high"},
+      "packaging_heavy_metals": {"value": 0.0, "unit": "mg/kg", "page": 2, "quote": "...", "confidence": "high"}
+    }
+  }
+]
+
+Rules:
+1. "quote" = the exact sentence or line from the PDF the value came from. Copy it, do not paraphrase.
+2. If a field is blank or not in the document, use {"value": null} and never guess.
+3. Keep the unit exactly as printed (% or ppm). Do not convert.
+4. Battery fields are null for packaging declarations; packaging_heavy_metals is null for battery declarations.
+5. confidence: "high" only if the value is printed clearly; otherwise "medium" or "low".
+6. supplier_name: write the company name exactly as printed in the document header.
